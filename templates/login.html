@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div style="
+        max-width:400px;
+        margin:50px auto;
+        background:white;
+        padding:30px;
+        border-radius:10px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    ">
+
+        <h2 style="text-align:center;">
+            Login
+        </h2>
+
+        <br>
+
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <p style="color:red;">
+                    {{ message }}
+                </p>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                required
+                style="
+                    width:100%;
+                    padding:12px;
+                    margin:8px 0 15px;
+                "
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                required
+                style="
+                    width:100%;
+                    padding:12px;
+                    margin:8px 0 20px;
+                "
+            >
+
+
+            <button
+                type="submit"
+                class="btn"
+                style="width:100%;">
+
+                Login
+
+            </button>
+
+        </form>
+
+
+        <p style="text-align:center; margin-top:20px;">
+
+            Don't have an account?
+
+            <a href="/register/">
+                Register
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

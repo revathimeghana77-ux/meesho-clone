@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Checkout
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="section-title">
+        Checkout
+    </h2>
+
+
+    <div style="
+        display:flex;
+        gap:30px;
+        flex-wrap:wrap;
+    ">
+
+
+        <!-- DELIVERY ADDRESS -->
+
+        <div style="
+            flex:2;
+            min-width:300px;
+            background:white;
+            padding:25px;
+            border-radius:8px;
+        ">
+
+            <h2>
+                Delivery Address
+            </h2>
+
+            <br>
+
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <p style="color:red;">
+                        {{ message }}
+                    </p>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <label>
+                    Full Delivery Address
+                </label>
+
+                <br><br>
+
+                <textarea
+                    name="address"
+                    rows="6"
+                    required
+                    placeholder="Enter your complete address"
+                    style="
+                        width:100%;
+                        padding:12px;
+                        border:1px solid #ddd;
+                        border-radius:5px;
+                        resize:none;
+                    "
+                ></textarea>
+
+                <br><br>
+
+
+                <h3>
+                    Payment Method
+                </h3>
+
+                <br>
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="cod"
+                        checked
+                    >
+
+                    Cash on Delivery
+
+                </label>
+
+                <br><br>
+
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Place Order
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <div style="
+            flex:1;
+            min-width:280px;
+            background:white;
+            padding:25px;
+            border-radius:8px;
+            height:fit-content;
+        ">
+
+            <h2>
+                Order Summary
+            </h2>
+
+            <br>
+
+
+            {% for item in cart_items %}
+
+                <div style="
+                    padding:12px 0;
+                    border-bottom:1px solid #eee;
+                ">
+
+                    <b>
+                        {{ item.product.name }}
+                    </b>
+
+                    <br>
+
+                    <span>
+                        Qty: {{ item.quantity }}
+                    </span>
+
+                    <br>
+
+                    <span>
+                        ₹{{ item.total_price }}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+
+            <br>
+
+            <h2>
+                Total: ₹{{ total }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

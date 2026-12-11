@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home - Meesho Clone
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="section-title">
+        🛍️ Latest Products
+    </h2>
+
+
+    <div class="products">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.image %}
+
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}">
+
+            {% else %}
+
+                <div style="
+                    height:230px;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    background:#eee;
+                ">
+                    No Image
+                </div>
+
+            {% endif %}
+
+
+            <div class="product-info">
+
+                <h3>
+                    {{ product.name }}
+                </h3>
+
+                <p class="price">
+                    ₹{{ product.price }}
+                </p>
+
+                <span class="rating">
+                    ⭐ {{ product.rating }}
+                </span>
+
+                <br><br>
+
+                <a
+                    href="/product/{{ product.id }}/"
+                    class="btn">
+
+                    View Product
+
+                </a>
+                
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+            <p>
+                No products available.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ product.name }}
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <div style="
+        background:white;
+        margin-top:40px;
+        padding:30px;
+        display:flex;
+        gap:40px;
+        flex-wrap:wrap;
+    ">
+
+        <div style="flex:1; min-width:300px;">
+
+            {% if product.image %}
+
+                <img
+                    src="{{ product.image.url }}"
+                    style="
+                        width:100%;
+                        max-width:400px;
+                        height:450px;
+                        object-fit:cover;
+                    ">
+
+            {% endif %}
+
+        </div>
+
+
+        <div style="flex:1; min-width:300px;">
+
+            <h1>
+                {{ product.name }}
+            </h1>
+
+            <br>
+
+            <h2>
+                ₹{{ product.price }}
+            </h2>
+
+            <br>
+
+            <span class="rating">
+                ⭐ {{ product.rating }}
+            </span>
+
+            <br><br>
+
+            <p>
+                {{ product.description }}
+            </p>
+
+            <br>
+
+            <p>
+                <b>Category:</b>
+                {{ product.category.name }}
+            </p>
+
+            <br>
+
+            <p>
+                <b>Available Stock:</b>
+                {{ product.stock }}
+            </p>
+
+            <br><br>
+
+            <a
+                href="/cart/add/{{ product.id }}/"
+                class="btn">
+
+                Add to Cart 🛒
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

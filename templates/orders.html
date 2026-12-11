@@ -1,0 +1,21 @@
+<h2>My Orders</h2>
+{% for order in orders %}
+  <div style="border:1px solid #ccc; padding:15px; margin:10px; border-radius:10px;">
+    <p><b>Order ID:</b> #{{ order.id }}</p>
+    <p><b>Amount:</b> ₹{{ order.total_amount }}</p>
+    <p><b>Status:</b> {{ order.status }}</p>
+    <p><b>Date:</b> {{ order.created_at }}</p>
+
+    {% if order.status == 'Pending' %}
+      <a href="{% url 'cancel_order' order.id %}" 
+         style="background:red;color:white;padding:6px 12px;text-decoration:none;border-radius:5px;"
+         onclick="return confirm('Are you sure to cancel?')">
+         Cancel Order
+      </a>
+    {% elif order.status == 'Cancelled' %}
+      <span style="color:red;">Cancelled</span>
+    {% endif %}
+  </div>
+{% empty %}
+  <p>No orders yet</p>
+{% endfor %}

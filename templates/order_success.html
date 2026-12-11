@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Order Successful
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <div style="
+        max-width:600px;
+        margin:60px auto;
+        background:white;
+        padding:50px;
+        text-align:center;
+        border-radius:10px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    ">
+
+        <h1>
+            🎉 Order Placed Successfully!
+        </h1>
+
+        <br>
+
+        <p>
+            Thank you for shopping with us.
+        </p>
+
+        <br>
+
+        <h3>
+            Order ID: #{{ order.id }}
+        </h3>
+
+        <br>
+
+        <p>
+            Total Amount:
+            <b>₹{{ order.total_amount }}</b>
+        </p>
+
+        <br>
+
+        <p>
+            Payment:
+            <b>Cash on Delivery</b>
+        </p>
+
+        <br>
+
+        <p>
+            Status:
+            <b>{{ order.status }}</b>
+        </p>
+
+        <br><br>
+
+        <a
+            href="/orders/"
+            class="btn"
+        >
+            View My Orders
+        </a>
+
+        &nbsp;
+
+        <a
+            href="/"
+            class="btn"
+        >
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
